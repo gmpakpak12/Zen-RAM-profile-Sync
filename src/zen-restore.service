@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore Zen Browser RAM profile before browser launch
+Before=graphical.target
+Conflicts=zen-save.service
+PartOf=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/restorezenpf.sh
+RemainAfterExit=yes
+User=von
+
+[Install]
+WantedBy=graphical.target
